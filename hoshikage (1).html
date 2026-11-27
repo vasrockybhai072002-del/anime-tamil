@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hoshikage – Anime to watch tonight</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f2ff;--surface:#ffffff;--ink:#1d1840;--muted:#5d5788;--line:#ddd5f3;
+  --pink:#e0467c;--amber:#b86e00;--night:#1b1546;--on-night:#fff3fa;
+  --hd:'Dela Gothic One','Hiragino Sans','Yu Gothic',system-ui,sans-serif;
+  --bd:'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic',system-ui,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#120e2e;--surface:#1c1745;--ink:#f4eeff;--muted:#b3abdc;--line:#322b66;--pink:#ff7aa8;--amber:#ffc857;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#120e2e;--surface:#1c1745;--ink:#f4eeff;--muted:#b3abdc;--line:#322b66;--pink:#ff7aa8;--amber:#ffc857;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--bd);font-size:17px;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;gap:16px;padding:12px clamp(16px,4vw,48px);background:var(--bg);border-bottom:1px solid var(--line)}
+.logo{font-family:var(--hd);font-size:22px;text-decoration:none;margin-right:auto}
+.logo span{color:var(--pink)}
+nav{display:flex;gap:18px}
+nav a{text-decoration:none;font-weight:700;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+.tbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}
+@media(max-width:560px){nav{display:none}}
+
+.hero{position:relative;overflow:hidden;background:var(--night);color:var(--on-night);min-height:min(82vh,640px);display:grid;align-items:end}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .moon{animation:rise 2.4s ease-out both}
+@keyframes rise{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.hero .moon{animation:none}html{scroll-behavior:auto}}
+.hero-in{position:relative;padding:clamp(24px,6vw,72px);max-width:760px}
+.hero h1{font-family:var(--hd);font-weight:400;font-size:clamp(40px,8vw,88px);line-height:1.02;margin:0 0 16px;letter-spacing:-.01em}
+.hero p{margin:0 0 24px;max-width:46ch;font-size:19px}
+.btn{display:inline-block;border:0;border-radius:12px;padding:12px 22px;font:700 17px var(--bd);cursor:pointer;text-decoration:none;background:#ff7aa8;color:#1b1546}
+.btn.alt{background:transparent;color:inherit;border:2px solid currentColor;margin-left:8px}
+
+main{padding:0 clamp(16px,4vw,48px)}
+section{padding:56px 0 8px}
+h2{font-family:var(--hd);font-weight:400;font-size:clamp(26px,4vw,38px);margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 24px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:24px}
+.tools input{flex:1 1 220px;max-width:340px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 16px;border-radius:999px;font:inherit;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#1b1546;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:24px 20px}
+.card{display:flex;flex-direction:column;gap:10px}
+.poster{position:relative;aspect-ratio:2/3;border-radius:6px 22px 6px 22px;overflow:hidden;color:#fff}
+.poster svg{position:absolute;inset:0;width:100%;height:100%}
+.poster b{position:absolute;left:12px;bottom:12px;right:12px;font-family:var(--hd);font-weight:400;font-size:20px;line-height:1.1;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.score{position:absolute;top:10px;left:10px;background:rgba(18,14,46,.78);color:#ffc857;border-radius:8px;padding:2px 8px;font-weight:700;font-size:14px}
+.save{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(18,14,46,.78);color:#fff;font-size:18px;cursor:pointer}
+.save[aria-pressed="true"]{background:#ff7aa8;color:#1b1546}
+.card h3{margin:0;font-size:17px}
+.meta{color:var(--muted);font-size:14px;margin:0}
+.empty{grid-column:1/-1;color:var(--muted);padding:24px;border:1px dashed var(--line);border-radius:12px}
+
+.tonight{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+.day{padding:20px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.day h3{margin:0 0 8px;font-family:var(--hd);font-weight:400;font-size:20px;color:var(--pink)}
+.day p{margin:4px 0;font-size:16px}
+.day time{color:var(--muted);font-size:14px;display:inline-block;min-width:54px}
+footer{margin-top:72px;padding:32px clamp(16px,4vw,48px);border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#top">Hoshi<span>kage</span></a>
+  <nav><a href="#browse">Browse</a><a href="#watchlist">My list</a><a href="#schedule">This week</a></nav>
+  <button class="tbtn" id="theme" type="button">Theme</button>
+</header>
+
+<div class="hero" id="top">
+  <svg viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1546"/><stop offset=".65" stop-color="#6a2f7e"/><stop offset="1" stop-color="#ff8aa6"/></linearGradient></defs>
+    <rect width="1200" height="640" fill="url(#sky)"/>
+    <g fill="#fff" opacity=".85"><circle cx="120" cy="90" r="2"/><circle cx="340" cy="150" r="1.6"/><circle cx="520" cy="60" r="2.2"/><circle cx="760" cy="120" r="1.6"/><circle cx="980" cy="70" r="2"/><circle cx="1100" cy="200" r="1.6"/><circle cx="230" cy="230" r="1.4"/></g>
+    <circle class="moon" cx="880" cy="300" r="150" fill="#fff0c9"/>
+    <path d="M0 470 L160 360 L300 450 L470 320 L640 460 L800 380 L980 470 L1200 350 L1200 640 L0 640Z" fill="#2c1d5e" opacity=".9"/>
+    <path d="M0 540 L200 470 L380 540 L560 460 L760 550 L960 480 L1200 560 L1200 640 L0 640Z" fill="#150f38"/>
+    <g fill="#0c0824"><rect x="842" y="378" width="8" height="120"/><rect x="910" y="378" width="8" height="120"/><rect x="826" y="368" width="108" height="10" rx="2"/><rect x="838" y="392" width="84" height="6"/></g>
+  </svg>
+  <div class="hero-in">
+    <h1>Stories that glow after dark</h1>
+    <p>Hoshikage is a small, hand-picked shelf of anime for late evenings. Pick a mood, save a few, and press play.</p>
+    <a class="btn" href="#browse">Browse the shelf</a><a class="btn alt" href="#schedule">See this week</a>
+  </div>
+</div>
+
+<main>
+  <section id="browse">
+    <h2>Browse the shelf</h2>
+    <p class="sub">Twelve original series, sorted by what you feel like watching.</p>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search titles" aria-label="Search titles">
+      <span id="chips" role="group" aria-label="Filter by genre"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="watchlist">
+    <h2>My list</h2>
+    <p class="sub" id="listsub"></p>
+    <div class="grid" id="mine"></div>
+  </section>
+
+  <section id="schedule">
+    <h2>New episodes this week</h2>
+    <p class="sub">Times are shown in your local time zone.</p>
+    <div class="tonight" id="sched"></div>
+  </section>
+</main>
+<footer>Hoshikage is a demo site. All titles, studios and artwork are original and made up for this page.</footer>
+
+<script>
+const SHOWS=[
+ {t:"Lantern Line",g:["Fantasy","Drama"],y:2025,e:24,s:9.1,a:["#ff9a6b","#7a2f7e"],k:"moon"},
+ {t:"Tidebreaker Club",g:["Sports","Comedy"],y:2024,e:12,s:8.4,a:["#41c7d8","#1c3f8f"],k:"wave"},
+ {t:"Paper Ghost Café",g:["Comedy","Fantasy"],y:2026,e:12,s:8.8,a:["#ffd36b","#c2458a"],k:"moon"},
+ {t:"Orbit of Sparrows",g:["Sci-fi","Drama"],y:2023,e:26,s:9.3,a:["#8a7bff","#0f1b4d"],k:"ring"},
+ {t:"Night Train to Ume",g:["Mystery","Drama"],y:2025,e:13,s:8.9,a:["#5b6cff","#1a1038"],k:"peak"},
+ {t:"Kitsune Delivery",g:["Fantasy","Comedy"],y:2026,e:12,s:8.2,a:["#ff7b54","#6b2d5c"],k:"wave"},
+ {t:"Last Set, Final Rally",g:["Sports","Drama"],y:2022,e:25,s:9.0,a:["#7be07a","#116466"],k:"ring"},
+ {t:"Glass City Zero",g:["Sci-fi","Mystery"],y:2024,e:12,s:8.6,a:["#4de1d2","#2b1b6e"],k:"peak"},
+ {t:"The Quiet Archivist",g:["Mystery","Fantasy"],y:2025,e:11,s:8.7,a:["#c9a0ff","#2a2063"],k:"moon"},
+ {t:"Moonroof Summer",g:["Drama","Comedy"],y:2023,e:12,s:8.5,a:["#ffb36b","#d6456b"],k:"wave"},
+ {t:"Starforge Apprentices",g:["Sci-fi","Sports"],y:2026,e:24,s:8.3,a:["#ff6ba8","#20206b"],k:"ring"},
+ {t:"Hollow Bell Village",g:["Mystery","Drama"],y:2022,e:13,s:9.2,a:["#9fb3c8","#243b55"],k:"peak"}
+];
+const SCHED=[
+ ["Mon",[["19:00","Lantern Line"],["21:30","Glass City Zero"]]],
+ ["Wed",[["20:00","Paper Ghost Café"],["22:00","Night Train to Ume"]]],
+ ["Fri",[["19:30","Kitsune Delivery"],["21:00","Starforge Apprentices"]]],
+ ["Sat",[["18:00","Tidebreaker Club"],["23:00","The Quiet Archivist"]]]
+];
+const GENRES=["All",...new Set(SHOWS.flatMap(s=>s.g))].sort((a,b)=>a==="All"?-1:b==="All"?1:a.localeCompare(b));
+let genre="All",query="",saved=[];
+try{saved=JSON.parse(localStorage.getItem("hk-list")||"[]")||[]}catch(e){saved=[]}
+const $=id=>document.getElementById(id);
+
+function art(s){
+  const [c1,c2]=s.a,id="g"+s.t.replace(/\W/g,"");
+  const shapes={
+    moon:'<circle cx="150" cy="95" r="46" fill="#fff" opacity=".85"/><path d="M0 225 L70 170 L130 215 L200 160 L200 300 L0 300Z" fill="#000" opacity=".3"/>',
+    wave:'<circle cx="100" cy="90" r="38" fill="#fff" opacity=".8"/><path d="M0 190 Q25 170 50 190 T100 190 T150 190 T200 190 V300 H0Z" fill="#000" opacity=".25"/><path d="M0 230 Q25 210 50 230 T100 230 T150 230 T200 230 V300 H0Z" fill="#000" opacity=".3"/>',
+    ring:'<circle cx="100" cy="115" r="42" fill="#fff" opacity=".85"/><ellipse cx="100" cy="115" rx="86" ry="16" fill="none" stroke="#fff" stroke-width="4" opacity=".7" transform="rotate(-18 100 115)"/>',
+    peak:'<circle cx="60" cy="70" r="26" fill="#fff" opacity=".8"/><path d="M0 240 L60 150 L110 210 L150 130 L200 230 V300 H0Z" fill="#000" opacity=".32"/>'
+  };
+  return `<svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="200" height="300" fill="url(#${id})"/>${shapes[s.k]}</svg>`;
+}
+function card(s){
+  const on=saved.includes(s.t);
+  return `<article class="card"><div class="poster">${art(s)}<span class="score" aria-label="Score ${s.s}">★ ${s.s}</span>
+  <button class="save" type="button" data-t="${s.t}" aria-pressed="${on}" aria-label="${on?"Remove":"Add"} ${s.t} ${on?"from":"to"} my list">${on?"✓":"+"}</button><b>${s.t}</b></div>
+  <div><h3>${s.t}</h3><p class="meta">${s.g.join(", ")} · ${s.y} · ${s.e} episodes</p></div></article>`;
+}
+function render(){
+  const list=SHOWS.filter(s=>(genre==="All"||s.g.includes(genre))&&s.t.toLowerCase().includes(query.toLowerCase()));
+  $("grid").innerHTML=list.length?list.map(card).join(""):'<p class="empty">No titles match that search. Clear the search or pick another genre.</p>';
+  const mine=SHOWS.filter(s=>saved.includes(s.t));
+  $("mine").innerHTML=mine.length?mine.map(card).join(""):'<p class="empty">Your list is empty. Tap + on any poster to save it here.</p>';
+  $("listsub").textContent=mine.length?`${mine.length} saved. Your list stays on this device.`:"Save shows to keep track of what to watch next.";
+  $("chips").innerHTML=GENRES.map(g=>`<button class="chip" type="button" data-g="${g}" aria-pressed="${g===genre}">${g}</button>`).join(" ");
+}
+document.addEventListener("click",e=>{
+  const sv=e.target.closest(".save"),ch=e.target.closest(".chip");
+  if(sv){const t=sv.dataset.t;saved=saved.includes(t)?saved.filter(x=>x!==t):[...saved,t];
+    try{localStorage.setItem("hk-list",JSON.stringify(saved))}catch(err){}render()}
+  if(ch){genre=ch.dataset.g;render()}
+});
+$("q").addEventListener("input",e=>{query=e.target.value;render()});
+$("sched").innerHTML=SCHED.map(([d,rows])=>`<div class="day"><h3>${d}</h3>${rows.map(r=>`<p><time>${r[0]}</time> ${r[1]}</p>`).join("")}</div>`).join("");
+$("theme").addEventListener("click",()=>{
+  const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+  r.dataset.theme=dark?"light":"dark";
+});
+render();
+</script>
+</body>
+</html>
